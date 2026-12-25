@@ -7,230 +7,478 @@
 <title>LoveGift Studio ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#853d75,#32152f 65%,#170e25);color:white;font-family:system-ui,sans-serif;text-align:center;overflow-x:hidden}
-button,select,input{font:inherit}
-button{border:0;border-radius:30px;padding:12px 19px;background:linear-gradient(120deg,#ffb1d0,#ffe1ad);color:#541d43;font-weight:800;cursor:pointer;margin:5px;transition:.2s}
-button:hover{transform:scale(1.06)}
-button:active{transform:scale(.94)}
-.secondary{background:#ffffff20;color:white;border:1px solid #ffffff55}
-header{padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-select,input[type=file]{padding:10px;border-radius:12px;background:#57284f;color:white;border:1px solid #ffffff55;max-width:100%}
-main{width:min(900px,93%);margin:auto}
-.hero{padding:65px 10px}
-h1{font-size:clamp(38px,9vw,76px);margin:15px 0;background:linear-gradient(90deg,#fff,#ff9ec8,#ffe3a9);color:transparent;background-clip:text}
-h2{font-size:clamp(22px,5vw,32px)}
-.hero p{font-size:18px;color:#ffe0ef}
-.panel{margin:24px 0;padding:25px 15px;border:1px solid #ffffff30;border-radius:25px;background:#ffffff12;backdrop-filter:blur(12px);box-shadow:0 15px 45px #16081955}
-.hint{color:#f6d5e8}
+body{margin:0;background:#241323;color:#fff;font-family:system-ui,sans-serif}
+button,input,textarea{font:inherit}
+button{border:0;border-radius:20px;padding:10px 15px;background:linear-gradient(120deg,#ffb1d0,#ffe1ad);color:#541d43;font-weight:800;cursor:pointer}
+button:active{transform:scale(.96)}
+.secondary{background:#ffffff18;color:white;border:1px solid #ffffff44}
+header{padding:14px 18px;background:#35172f;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:2px;color:#ffc2dc}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap}
+main{width:min(1200px,96%);margin:20px auto}
+h1,h2{color:#ffd2e4}
+h1{font-size:clamp(28px,6vw,48px)}
+h2{font-size:21px}
+p{color:#f4d8e8}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.panel{background:#ffffff10;border:1px solid #ffffff25;border-radius:20px;padding:16px;margin-bottom:14px}
+.panel h2{margin-top:0}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tools button{min-height:45px}
+.field{display:block;text-align:left;margin:12px 0}
+.field label{display:block;color:#f6cde0;font-size:13px;margin-bottom:5px}
+input[type=text],input[type=number],textarea{
+ width:100%;padding:10px;border-radius:10px;border:1px solid #ffffff44;
+ background:#321c32;color:white
+}
+input[type=color]{width:100%;height:38px;background:transparent;border:0}
+input[type=range]{width:100%}
+input[type=file]{width:100%;color:#fff;font-size:13px}
+#canvasWrap{background:#140e19;border-radius:20px;padding:12px;min-width:0}
+.canvas{
+ position:relative;width:100%;min-height:570px;overflow:hidden;
+ border:2px dashed #ffacd0;border-radius:18px;
+ background:radial-gradient(circle at top,#8b4776,#401b3c 65%,#241323);
+ touch-action:pan-y
+}
+.canvas:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 20% 20%,#ffffff13,transparent 30%)}
+.design-item{
+ position:absolute;transform:translate(-50%,-50%);transform-origin:center;
+ cursor:grab;touch-action:none;user-select:none;z-index:2;
+ white-space:pre-wrap;text-align:center;max-width:90%;
+}
+.design-item.selected{outline:2px dashed #ffe1ad;outline-offset:7px}
+.design-item:active{cursor:grabbing}
+.design-item.text-item{font-weight:900;text-shadow:0 2px 15px #ff8cbe}
+.design-item.sticker-item{line-height:1}
+.design-item.choice-item{padding:10px 19px;border-radius:30px;background:linear-gradient(120deg,#ffb1d0,#ffe1ad);color:#541d43;font-weight:900;white-space:nowrap}
+.design-item.photo-item{border:7px solid #ffd1e5;border-radius:14px;overflow:hidden;box-shadow:0 0 25px #ff9acb}
+.design-item.photo-item img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#selectionInfo{font-size:12px;color:#e8c6da;min-height:20px}
 .hidden{display:none!important}
-#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+#viewer{min-height:100vh;text-align:center;padding:25px 12px 70px;
+ background:radial-gradient(circle at top,#853d75,#32152f 65%,#170e25)}
+.viewer-title{font-size:clamp(35px,8vw,70px);margin:40px 0 10px;
+ background:linear-gradient(90deg,#fff,#ff9ec8,#ffe3a9);
+ color:transparent;background-clip:text}
+.viewer-canvas{position:relative;width:min(850px,96%);height:650px;margin:25px auto;
+ overflow:hidden;border:1px solid #ffffff33;border-radius:25px;
+ background:radial-gradient(circle at top,#853d75,#32152f 65%,#170e25)}
+.viewer-item{position:absolute;transform:translate(-50%,-50%);text-align:center;
+ white-space:pre-wrap;max-width:90%;font-weight:900;text-shadow:0 2px 15px #ff8cbe}
+.viewer-item img{width:100%;height:100%;object-fit:cover}
+.viewer-item.choice-item{padding:10px 19px;border-radius:30px;background:linear-gradient(120deg,#ffb1d0,#ffe1ad);color:#541d43;text-shadow:none}
+.viewer-item.photo-item{border:7px solid #ffd1e5;border-radius:14px;overflow:hidden}
+.viewer-item.sticker-item{line-height:1}
+#answerMessage{margin:20px;font-size:19px;color:#ffe1ad;min-height:35px}
+#rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .fall{position:absolute;top:-50px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(650deg);opacity:0}}
-.ticker{overflow:hidden;white-space:nowrap;padding:20px;color:#ffdeeb;font-weight:900;letter-spacing:3px}
-.ticker span{display:inline-block;padding-left:100%;animation:move 23s linear infinite}
-@keyframes move{to{transform:translateX(-100%)}}
-.letters{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;min-height:110px;align-items:center}
-.letter{font-size:clamp(35px,9vw,65px);font-weight:1000;color:#ffd9e9;position:relative;cursor:pointer;display:inline-block;text-shadow:0 0 20px #ff77bb;transition:.2s;animation:float 2s infinite alternate;animation-delay:calc(var(--i)*.08s)}
-.letter .face{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);font-size:12px;color:#632b4c;white-space:nowrap;text-shadow:none}
-.letter .eyes{display:block;letter-spacing:3px}
-.letter .mouth{display:block;font-size:13px;line-height:10px}
-.letter.big{transform:scale(1.65);z-index:2;color:#fff}
-.letter.running{animation:run 2s ease-in-out}
-@keyframes run{0%{transform:translateX(0)}50%{transform:translateX(65px) rotate(12deg)}100%{transform:translateX(0)}}
-@keyframes float{to{translate:0 -10px}}
-.happy .letter{animation:bounce .5s infinite alternate}
-@keyframes bounce{to{translate:0 -15px;rotate:5deg}}
-.dancers{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:20px}
-.dancer{font-size:45px;display:inline-block;animation:dance .7s infinite alternate}
-.dancer:nth-child(even){animation-name:spin}
-@keyframes dance{to{transform:translateY(-22px) rotate(15deg)}}
-@keyframes spin{to{transform:rotate(360deg) translateY(-10px)}}
-.choices,.stickers{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.choice,.sticker{font-size:23px;padding:10px;background:#ffffff20;color:white;border:1px solid #ffffff44}
-.choice.active{background:#ffb1d0;color:#501c43}
-.emoji{font-size:70px;display:block;margin:15px auto;animation:kneel 1s infinite alternate}
-@keyframes kneel{to{transform:rotate(12deg) translateY(12px) scale(.9)}}
-#photoFrame{max-width:350px;margin:20px auto;padding:10px;background:linear-gradient(130deg,#ffb2d1,#ffe1a5);border-radius:20px;box-shadow:0 0 35px #ff8cc6}
-#photoFrame img{width:100%;border-radius:12px;max-height:400px;object-fit:contain}
-#message{min-height:35px;color:#ffe1ad;font-weight:bold;margin:15px;line-height:1.6}
-#stickerStage{position:relative;min-height:100px;border:1px dashed #ffffff55;border-radius:18px;margin:15px;padding:10px;overflow:hidden}
-.sticker-item{display:inline-block;font-size:35px;margin:5px;animation:pop .4s}
-@keyframes pop{50%{transform:scale(1.5) rotate(10deg)}}
-#musicPlayer{width:100%;margin-top:12px}
-footer{padding:35px;color:#eac8dc}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+footer{text-align:center;color:#eac8dc;padding:25px}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ .canvas{min-height:500px}
+ .viewer-canvas{height:570px}
+ header{align-items:flex-start}
+ .toolbar{width:100%}
+ .toolbar button{flex:1}
+}
 </style>
 </head>
 <body>
 <div id="rain"></div>
+
 <header>
-<strong>♡ LOVEGIFT STUDIO</strong>
-<select id="lang" aria-label="Sprache">
-<option value="de">Deutsch</option>
-<option value="en">English</option>
-<option value="ar">العربية</option>
-<option value="tr">Türkçe</option>
-<option value="fr">Français</option>
-<option value="es">Español</option>
-</select>
+ <div class="brand">♡ LOVEGIFT STUDIO</div>
+ <div class="toolbar" id="editorToolbar">
+  <button onclick="newGift()">＋ Neu</button>
+  <button onclick="previewGift()">👀 Vorschau</button>
+  <button onclick="shareGift()">🔗 Link erstellen</button>
+  <button onclick="downloadGift()">📦 HTML speichern</button>
+ </div>
 </header>
 
-<main>
-<section class="hero" id="welcome">
-<div>✨ EIN KLEINES GESCHENK MIT LIEBE ✨</div>
-<h1>Ein Geschenk für dich</h1>
-<p>Eine kleine Überraschung, nur für dich…</p>
-<button style="font-size:20px;padding:17px 30px" id="open">Geschenk öffnen ❤️</button>
-</section>
+<main id="editor">
+ <h1>Dein persönliches Geschenk 🎀</h1>
+ <p>Gestalte eine Überraschung, die von Herzen kommt.</p>
 
-<div id="gift" class="hidden">
-<div class="ticker"><span>ICH DENKE AN DICH ♡ DU BIST BESONDERS ✨ ES TUT MIR LEID 🌹</span></div>
+ <div class="layout">
+  <aside>
+   <section class="panel">
+    <h2>✨ Elemente hinzufügen</h2>
+    <div class="tools">
+     <button onclick="addText()">📝 Text</button>
+     <button onclick="addChoice('JA ❤️')">❤️ JA</button>
+     <button onclick="addChoice('NEIN 💔')">💔 NEIN</button>
+     <button onclick="addChoice('VIELLEICHT 🥺')">🥺 Vielleicht</button>
+     <button onclick="addSticker('🌹')">🌹 Rose</button>
+     <button onclick="addSticker('💗')">💗 Herz</button>
+     <button onclick="addSticker('🦋')">🦋 Schmetterling</button>
+     <button onclick="addSticker('✨')">✨ Glitzer</button>
+     <button onclick="addSticker('🧸')">🧸 Teddy</button>
+     <button onclick="addSticker('💌')">💌 Brief</button>
+    </div>
+    <div class="field">
+     <label>Eigenes Foto hinzufügen</label>
+     <input type="file" id="photoUpload" accept="image/*">
+    </div>
+   </section>
 
-<section class="panel">
-<h2>💌 Kleine Buchstaben, große Gefühle</h2>
-<p class="hint">Berühre einen Buchstaben: Er wird größer!</p>
-<button class="secondary" id="sad">🥺 Traurig</button>
-<button id="happy">🥰 Glücklich</button>
-<div class="letters" id="letters"></div>
-<button class="secondary word" data-word="ES TUT MIR LEID">Es tut mir leid</button>
-<button class="secondary word" data-word="DU BIST BESONDERS">Du bist besonders</button>
-<button class="secondary word" data-word="ICH DENKE AN DICH">Ich denke an dich</button>
-</section>
+   <section class="panel">
+    <h2>🎨 Element bearbeiten</h2>
+    <div id="selectionInfo">Wähle ein Element auf deiner Leinwand.</div>
+    <div class="field">
+     <label>Text / Beschriftung</label>
+     <textarea id="editText" rows="2" placeholder="Text eingeben..." disabled></textarea>
+    </div>
+    <div class="field">
+     <label>Textfarbe</label>
+     <input type="color" id="editColor" value="#ffffff" disabled>
+    </div>
+    <div class="field">
+     <label>Größe</label>
+     <input type="range" id="editSize" min="12" max="110" value="35" disabled>
+    </div>
+    <div class="field">
+     <label>Horizontale Position</label>
+     <input type="range" id="editX" min="5" max="95" value="50" disabled>
+    </div>
+    <div class="field">
+     <label>Vertikale Position</label>
+     <input type="range" id="editY" min="5" max="95" value="50" disabled>
+    </div>
+    <div class="field">
+     <label>Drehung</label>
+     <input type="range" id="editRotate" min="-180" max="180" value="0" disabled>
+    </div>
+    <div class="field">
+     <label>Breite bei Fotos</label>
+     <input type="range" id="editWidth" min="50" max="350" value="160" disabled>
+    </div>
+    <button class="secondary" onclick="deleteSelected()">🗑 Löschen</button>
+    <button class="secondary" onclick="bringForward()">⬆ Nach vorne</button>
+   </section>
 
-<section class="panel">
-<h2>🎀 Sticker zum Hinzufügen</h2>
-<p class="hint">Tippe auf einen Sticker, um ihn hinzuzufügen.</p>
-<div class="stickers" id="stickers">
-<button class="sticker">💗</button><button class="sticker">💖</button>
-<button class="sticker">🌹</button><button class="sticker">🦋</button>
-<button class="sticker">✨</button><button class="sticker">🧸</button>
-<button class="sticker">💌</button><button class="sticker">🌙</button>
-<button class="sticker">💕</button><button class="sticker">🐻</button>
-<button class="sticker">🌸</button><button class="sticker">🥰</button>
-</div>
-<div id="stickerStage">Deine Sticker erscheinen hier ✨</div>
-<button class="secondary" id="clearStickers">Sticker entfernen</button>
-</section>
+   <section class="panel">
+    <h2>🌹 Hintergrund & Effekte</h2>
+    <div class="field">
+     <label>Hintergrundfarbe</label>
+     <input type="color" id="bgColor" value="#642e59">
+    </div>
+    <button onclick="addRain('❤️')">Herzregen</button>
+    <button onclick="addRain('🌹')">Rosenregen</button>
+    <button onclick="addRain('✨')">Glitzerregen</button>
+   </section>
+  </aside>
 
-<section class="panel">
-<h2>🥺 Kannst du mir verzeihen?</h2>
-<p class="hint">Deine Antwort ist wichtig. Ich respektiere sie.</p>
-<div class="choices">
-<button id="yes">JA ❤️</button>
-<button class="secondary" id="no">NEIN 💔</button>
-<button class="secondary" id="maybe">VIELLEICHT 🥺</button>
-<button class="secondary" id="forgive">ICH VERZEIHE DIR 🤗</button>
-<button class="secondary" id="talk">LASS UNS REDEN 💌</button>
-<button class="secondary" id="chance">NOCH EINE CHANCE 🌹</button>
-</div>
-<div id="message" aria-live="polite"></div>
-</section>
-
-<section class="panel">
-<h2>💃 Ein kleiner Freudentanz</h2>
-<div class="dancers">
-<span class="dancer">💃</span><span class="dancer">🕺</span>
-<span class="dancer">🥳</span><span class="dancer">🥰</span>
-<span class="dancer">❤️</span><span class="dancer">🎉</span>
-</div>
-</section>
-
-<section class="panel">
-<h2>🥺 Wähle mein Entschuldigungs-Gesicht</h2>
-<p class="hint">Wähle ein Emoji!</p>
-<div class="choices" id="choices">
-<button class="choice active">🥺</button><button class="choice">😭</button>
-<button class="choice">😔</button><button class="choice">🐻</button>
-<button class="choice">🐱</button><button class="choice">🥰</button>
-<button class="choice">🤖</button>
-</div>
-<div class="emoji" id="emoji">🥺</div>
-<p id="sorrytext">Es tut mir wirklich leid… 🥺❤️</p>
-</section>
-
-<section class="panel">
-<h2>📸 Ein besonderes Foto</h2>
-<p class="hint">Wähle ein Foto von deinem Handy.</p>
-<input type="file" id="upload" accept="image/*">
-<div id="photoFrame" class="hidden"><img id="preview" alt="Dein ausgewähltes Foto"></div>
-</section>
-
-<section class="panel">
-<h2>🌹 Herz- und Rosenregen</h2>
-<button id="hearts">Herzregen ❤️</button>
-<button id="roses">Rosenregen 🌹</button>
-<button id="sparkles">Glitzerregen ✨</button>
-</section>
-
-<section class="panel">
-<h2>🎵 Deine Musik</h2>
-<p class="hint">Du kannst eine eigene Audiodatei auswählen.</p>
-<input type="file" id="music" accept="audio/*">
-<audio id="musicPlayer" controls hidden></audio>
-</section>
-
-<section class="panel">
-<h2>💌 Eine Nachricht von mir</h2>
-<p>Es tut mir leid für meinen Anteil an dem, was passiert ist. Deine Gefühle und deine Antwort sind wichtig. Ich hoffe, wir können reden, wenn du bereit bist. ❤️</p>
-</section>
-</div>
+  <section id="canvasWrap">
+   <h2>💌 Deine Geschenk-Leinwand</h2>
+   <p>Elemente mit dem Finger oder der Maus verschieben.</p>
+   <div class="canvas" id="canvas"></div>
+   <p>Tippe auf ein Element, um es auszuwählen und zu bearbeiten.</p>
+  </section>
+ </div>
 </main>
-<footer>LoveGift Studio · Mit Liebe gestaltet ♡</footer>
+
+<section id="viewer" class="hidden">
+ <div>🎀 Eine kleine Überraschung für dich 🎀</div>
+ <h1 class="viewer-title">Ein Geschenk für dich ❤️</h1>
+ <p>Mit Liebe für dich gestaltet.</p>
+ <div class="viewer-canvas" id="viewerCanvas"></div>
+ <div id="answerMessage" aria-live="polite"></div>
+ <button onclick="addRain('💗')">💗 Herzen regnen lassen</button>
+ <p style="margin-top:35px">Mit Liebe gestaltet ♡</p>
+</section>
+
+<footer>LoveGift Studio · Dein Geschenk, deine Geschichte ❤️</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-let mood="sad",photoURL="",musicURL="";
+const canvas=$("canvas");
+let items=[];
+let selected=null;
+let nextId=1;
+let bg="#642e59";
+let previewMode=false;
 
-function makeLetters(word){
- const box=$("letters");
- box.innerHTML="";
- [...word].forEach((ch,i)=>{
-  if(ch===" "){let gap=document.createElement("span");gap.style.width="13px";box.append(gap);return}
-  const el=document.createElement("span");
-  el.className="letter";
-  el.style.setProperty("--i",i);
-  el.textContent=ch;
-  const face=document.createElement("span");
-  face.className="face";
-  const eyes=document.createElement("span");
-  eyes.className="eyes";
-  eyes.textContent=mood==="sad"?"• •":"• •";
-  const mouth=document.createElement("span");
-  mouth.className="mouth";
-  mouth.textContent=mood==="sad"?"﹏":"⌣";
-  face.append(eyes,mouth);
-  if(mood==="sad"){
-   const tear=document.createElement("span");
-   tear.textContent="💧";
-   tear.style.position="absolute";
-   tear.style.right="-10px";
-   tear.style.top="10px";
-   face.append(tear);
+function makeItem(type,content,x=50,y=50,size=35,color="#ffffff"){
+ const item={id:nextId++,type,content,x,y,size,color,rotate:0,width:160};
+ items.push(item);
+ render();
+ selectItem(item.id);
+ return item;
+}
+
+function addText(){
+ const text=prompt("Welchen Text möchtest du hinzufügen?","Ich denke an dich ❤️");
+ if(text)makeItem("text",text,50,45,36,"#ffffff");
+}
+function addChoice(text){makeItem("choice",text,50,65,23,"#541d43")}
+function addSticker(text){makeItem("sticker",text,50,50,55,"#ffffff")}
+
+$("photoUpload").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(file.size>2*1024*1024){
+  alert("Bitte wähle ein Foto unter 2 MB, damit dein Geschenk-Link nicht zu groß wird.");
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  makeItem("photo",reader.result,50,50,160,"#ffffff");
+ };
+ reader.readAsDataURL(file);
+ e.target.value="";
+});
+
+function render(){
+ canvas.innerHTML="";
+ canvas.style.background=bg;
+ items.forEach(item=>{
+  const el=document.createElement("div");
+  el.className="design-item "+item.type+"-item";
+  el.dataset.id=item.id;
+  el.style.left=item.x+"%";
+  el.style.top=item.y+"%";
+  el.style.fontSize=item.size+"px";
+  el.style.color=item.color;
+  el.style.transform=`translate(-50%,-50%) rotate(${item.rotate||0}deg)`;
+  if(item.type==="photo"){
+   el.style.width=item.width+"px";
+   el.style.height=(item.width*1.1)+"px";
+   const img=document.createElement("img");
+   img.src=item.content;
+   el.append(img);
+  }else{
+   el.textContent=item.content;
   }
-  el.append(face);
-  el.addEventListener("click",()=>{
-   el.classList.toggle("big");
-   el.classList.remove("running");
-   void el.offsetWidth;
-   el.classList.add("running");
+  if(selected===item.id)el.classList.add("selected");
+  el.addEventListener("pointerdown",startDrag);
+  el.addEventListener("click",e=>{
+   e.stopPropagation();
+   selectItem(item.id);
   });
-  box.append(el);
+  canvas.append(el);
  });
 }
-makeLetters("ES TUT MIR LEID");
+canvas.addEventListener("click",e=>{
+ if(e.target===canvas){selected=null;render();updateControls()}
+});
 
-document.querySelectorAll(".word").forEach(b=>b.addEventListener("click",()=>makeLetters(b.dataset.word)));
-$("sad").onclick=()=>{mood="sad";$("letters").classList.remove("happy");makeLetters("ES TUT MIR LEID")};
-$("happy").onclick=()=>{mood="happy";$("letters").classList.add("happy");makeLetters("DU BIST TOLL")};
+function selectItem(id){
+ selected=id;
+ render();
+ updateControls();
+}
+function current(){
+ return items.find(i=>i.id===selected);
+}
+function updateControls(){
+ const item=current();
+ $("selectionInfo").textContent=item?"Ausgewählt: "+item.type:"Kein Element ausgewählt";
+ ["editText","editColor","editSize","editX","editY","editRotate","editWidth"].forEach(id=>{
+  $(id).disabled=!item;
+ });
+ if(!item)return;
+ $("editText").value=item.content;
+ $("editColor").value=item.color||"#ffffff";
+ $("editSize").value=item.size;
+ $("editX").value=item.x;
+ $("editY").value=item.y;
+ $("editRotate").value=item.rotate||0;
+ $("editWidth").value=item.width||160;
+ $("editText").disabled=item.type==="photo";
+}
+function updateSelected(){
+ const item=current();
+ if(!item)return;
+ item.content=$("editText").value;
+ item.color=$("editColor").value;
+ item.size=+$("editSize").value;
+ item.x=+$("editX").value;
+ item.y=+$("editY").value;
+ item.rotate=+$("editRotate").value;
+ item.width=+$("editWidth").value;
+ render();
+}
+["editText","editColor","editSize","editX","editY","editRotate","editWidth"].forEach(id=>{
+ $(id).addEventListener("input",updateSelected);
+});
 
-$("open").onclick=()=>{
- $("welcome").classList.add("hidden");
- $("gift").classList.remove("hidden");
- rain("💗",25);
-};
+let dragging=null;
+function startDrag(e){
+ e.preventDefault();
+ const id=+e.currentTarget.dataset.id;
+ selectItem(id);
+ dragging={id,startX:e.clientX,startY:e.clientY,
+  x:current().x,y:current().y};
+ e.currentTarget.setPointerCapture?.(e.pointerId);
+ window.addEventListener("pointermove",moveDrag);
+ window.addEventListener("pointerup",stopDrag,{once:true});
+}
+function moveDrag(e){
+ if(!dragging)return;
+ const rect=canvas.getBoundingClientRect();
+ const dx=(e.clientX-dragging.startX)/rect.width*100;
+ const dy=(e.clientY-dragging.startY)/rect.height*100;
+ const item=items.find(i=>i.id===dragging.id);
+ if(!item)return;
+ item.x=Math.max(2,Math.min(98,dragging.x+dx));
+ item.y=Math.max(2,Math.min(98,dragging.y+dy));
+ render();
+ $("editX").value=item.x;
+ $("editY").value=item.y;
+}
+function stopDrag(){
+ dragging=null;
+ window.removeEventListener("pointermove",moveDrag);
+}
+function deleteSelected(){
+ if(!selected)return;
+ items=items.filter(i=>i.id!==selected);
+ selected=null;
+ render();
+ updateControls();
+}
+function bringForward(){
+ const item=current();
+ if(!item)return;
+ items=items.filter(i=>i.id!==item.id);
+ items.push(item);
+ render();
+}
 
-function rain(symbol,count=22){
- for(let i=0;i<count;i++){
+$("bgColor").addEventListener("input",e=>{
+ bg=e.target.value;
+ render();
+});
+
+function designData(){
+ return {items,bg,title:"Ein Geschenk für dich"};
+}
+function encode(data){
+ const bytes=new TextEncoder().encode(JSON.stringify(data));
+ let binary="";
+ bytes.forEach(b=>binary+=String.fromCharCode(b));
+ return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decode(value){
+ const base=value.replace(/-/g,"+").replace(/_/g,"/");
+ const binary=atob(base);
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+function shareGift(){
+ try{
+  const url=location.href.split("#")[0]+"#gift="+encode(designData());
+  if(url.length>15000){
+   alert("Dein Geschenk ist für einen Link zu groß. Bitte nutze stattdessen HTML speichern.");
+   return;
+  }
+  if(navigator.share){
+   navigator.share({title:"Ein Geschenk für dich ❤️",text:"Ich habe eine Überraschung für dich!",url}).catch(()=>copyLink(url));
+  }else copyLink(url);
+ }catch(e){alert("Der Link konnte nicht erstellt werden.");}
+}
+function copyLink(url){
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(url).then(()=>alert("Dein Geschenk-Link wurde kopiert! ❤️")).catch(()=>prompt("Kopiere deinen Geschenk-Link:",url));
+ }else prompt("Kopiere deinen Geschenk-Link:",url);
+}
+
+function viewerHTML(data){
+ const bgSafe=data.bg||"#642e59";
+ const elements=data.items.map(item=>{
+  const style=`left:${item.x}%;top:${item.y}%;font-size:${item.size}px;color:${item.color};transform:translate(-50%,-50%) rotate(${item.rotate||0}deg);`;
+  if(item.type==="photo"){
+   return `<div class="viewer-item photo-item" style="${style}width:${item.width}px;height:${item.width*1.1}px"><img src="${item.content}"></div>`;
+  }
+  const cls=item.type==="choice"?"choice-item":item.type==="sticker"?"sticker-item":"";
+  const safeText=escapeHTML(item.content);
+  const action=item.type==="choice"?
+   `onclick="document.getElementById('answerMessage').textContent='Danke für deine Antwort! ❤️';"`:"";
+  return `<div class="viewer-item ${cls}" style="${style}" ${action}>${safeText}</div>`;
+ }).join("");
+ return `
+ <!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#40152f"><title>Ein Geschenk für dich ❤️</title>
+ <style>
+ *{box-sizing:border-box}body{margin:0;text-align:center;color:white;font-family:system-ui,sans-serif;
+ background:radial-gradient(circle at top,#853d75,#32152f 65%,#170e25);padding:25px 10px}
+ h1{font-size:clamp(35px,8vw,70px);background:linear-gradient(90deg,#fff,#ff9ec8,#ffe3a9);
+ color:transparent;background-clip:text}.viewer-canvas{position:relative;width:min(850px,96%);
+ height:650px;margin:25px auto;overflow:hidden;border:1px solid #ffffff33;border-radius:25px;
+ background:${bgSafe}}.viewer-item{position:absolute;white-space:pre-wrap;text-align:center;
+ max-width:90%;font-weight:900;text-shadow:0 2px 15px #ff8cbe}
+ .viewer-item img{width:100%;height:100%;object-fit:cover}
+ .photo-item{border:7px solid #ffd1e5;border-radius:14px;overflow:hidden}
+ .choice-item{padding:10px 19px;border-radius:30px;background:linear-gradient(120deg,#ffb1d0,#ffe1ad);color:#541d43;text-shadow:none;cursor:pointer}
+ .sticker-item{line-height:1}#answerMessage{color:#ffe1ad;font-size:19px;min-height:35px}
+ </style></head><body>
+ <div>🎀 Eine kleine Überraschung für dich 🎀</div>
+ <h1>Ein Geschenk für dich ❤️</h1>
+ <p>Mit Liebe für dich gestaltet.</p>
+ <div class="viewer-canvas">${elements}</div>
+ <div id="answerMessage"></div>
+ <p>Mit Liebe gestaltet ♡</p>
+ </body></html>`;
+}
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+function downloadGift(){
+ const html=viewerHTML(designData());
+ const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Mein-LoveGift.html";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function previewGift(){
+ const data=designData();
+ $("editor").classList.add("hidden");
+ $("viewer").classList.remove("hidden");
+ $("editorToolbar").classList.add("hidden");
+ $("viewerCanvas").style.background=data.bg;
+ $("viewerCanvas").innerHTML="";
+ data.items.forEach(item=>{
+  const el=document.createElement("div");
+  el.className="viewer-item "+(item.type==="choice"?"choice-item":item.type==="sticker"?"sticker-item":item.type==="photo"?"photo-item":"");
+  el.style.left=item.x+"%";
+  el.style.top=item.y+"%";
+  el.style.fontSize=item.size+"px";
+  el.style.color=item.color;
+  el.style.transform=`translate(-50%,-50%) rotate(${item.rotate||0}deg)`;
+  if(item.type==="photo"){
+   el.style.width=item.width+"px";
+   el.style.height=item.width*1.1+"px";
+   const img=document.createElement("img");
+   img.src=item.content;
+   el.append(img);
+  }else el.textContent=item.content;
+  if(item.type==="choice")el.onclick=()=>{$("answerMessage").textContent="Danke für deine Antwort! ❤️"};
+  $("viewerCanvas").append(el);
+ });
+ window.scrollTo(0,0);
+}
+function backToEditor(){
+ $("viewer").classList.add("hidden");
+ $("editor").classList.remove("hidden");
+ $("editorToolbar").classList.remove("hidden");
+}
+function newGift(){
+ if(!confirm("Möchtest du ein neues Geschenk beginnen?"))return;
+ items=[];selected=null;bg="#642e59";
+ $("bgColor").value=bg;
+ render();updateControls();
+}
+function addRain(symbol){
+ for(let i=0;i<30;i++){
   const el=document.createElement("span");
   el.className="fall";
   el.textContent=symbol;
@@ -242,57 +490,31 @@ function rain(symbol,count=22){
   setTimeout(()=>el.remove(),7500);
  }
 }
-$("hearts").onclick=()=>rain("❤️",35);
-$("roses").onclick=()=>rain("🌹",35);
-$("sparkles").onclick=()=>rain("✨",40);
 
-document.querySelectorAll(".sticker").forEach(b=>{
- b.onclick=()=>{
-  const s=document.createElement("span");
-  s.className="sticker-item";
-  s.textContent=b.textContent;
-  $("stickerStage").append(s);
- };
-});
-$("clearStickers").onclick=()=>{$("stickerStage").textContent="Deine Sticker erscheinen hier ✨"};
+function openGiftFromLink(){
+ if(!location.hash.startsWith("#gift="))return false;
+ try{
+  const data=decode(location.hash.slice(6));
+  if(!Array.isArray(data.items))throw new Error("Ungültiges Geschenk");
+  items=data.items;
+  bg=data.bg||"#642e59";
+  previewGift();
+  return true;
+ }catch(e){
+  alert("Dieser Geschenk-Link ist leider ungültig.");
+  return false;
+ }
+}
 
-const replies={
-yes:"Danke für deine Antwort! ❤️ Ich freue mich sehr.",
-no:"Danke, dass du ehrlich bist. Ich respektiere deine Entscheidung. ❤️",
-maybe:"Das ist völlig okay. Nimm dir alle Zeit, die du brauchst. 🥺",
-forgive:"Danke, dass du mir verzeihst. Das bedeutet mir viel. 🤗",
-talk:"Sehr gerne. Ich möchte dir zuhören. 💌",
-chance:"Danke für die Möglichkeit. Ich werde versuchen, es besser zu machen. 🌹"
-};
-Object.keys(replies).forEach(id=>$(id).onclick=()=>{
- $("message").textContent=replies[id];
- if(id==="yes"||id==="forgive"||id==="chance")rain("💖",30);
-});
-
-document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{
- document.querySelectorAll(".choice").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");
- $("emoji").textContent=b.textContent;
- $("sorrytext").textContent="Das ist mein Gesicht für dich "+b.textContent+" ❤️";
-});
-
-$("upload").onchange=e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(photoURL)URL.revokeObjectURL(photoURL);
- photoURL=URL.createObjectURL(file);
- $("preview").src=photoURL;
- $("photoFrame").classList.remove("hidden");
-};
-
-$("music").onchange=e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(musicURL)URL.revokeObjectURL(musicURL);
- musicURL=URL.createObjectURL(file);
- $("musicPlayer").src=musicURL;
- $("musicPlayer").hidden=false;
-};
+render();
+updateControls();
+if(!openGiftFromLink()){
+ const back=document.createElement("button");
+ back.textContent="← Zurück zum Editor";
+ back.style.margin="20px";
+ back.onclick=backToEditor;
+ $("viewer").prepend(back);
+}
 </script>
 </body>
 </html>
