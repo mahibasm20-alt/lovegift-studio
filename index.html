@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a54d91">
+<title>LoveGift Studio</title>
+<style>
+:root{--pink:#ff8fbd;--rose:#e95f9e;--purple:#7650a8;--deep:#28152f;--gold:#e7c77a;--cream:#fff8fc}
+*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(circle at 15% 5%,#8d4d8c 0,transparent 32%),radial-gradient(circle at 90% 30%,#5a3d8a 0,transparent 35%),linear-gradient(145deg,#24152f,#4a2454 55%,#28152f);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{padding:28px 18px 14px;text-align:center}.brand{font:700 13px system-ui;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.brand span{color:#ffd4e7}h1{font-size:clamp(34px,7vw,58px);margin:10px 0 6px;font-weight:500}.sub{color:#f5dce9;font:15px system-ui}
+main{width:min(1120px,94%);margin:20px auto 60px;display:grid;grid-template-columns: minmax(270px, .85fr) minmax(300px,1.15fr);gap:22px}
+.panel,.preview{border:1px solid #e8c77a66;background:#ffffff0d;backdrop-filter:blur(14px);border-radius:24px;padding:22px;box-shadow:0 20px 60px #130b1b66}
+h2{font-size:23px;margin:0 0 18px;color:#ffe1ed;font-weight:500}label{display:block;font:600 12px system-ui;letter-spacing:.7px;color:#f7d8e8;margin:15px 0 7px}
+input,textarea,select{width:100%;border:1px solid #ffffff35;background:#2c1c38;color:#fff;border-radius:12px;padding:12px;font:14px system-ui;outline:none}input[type=file]{padding:9px}textarea{min-height:84px;resize:vertical}select option{background:#2c1c38}
+button{border:0;border-radius:999px;padding:12px 17px;font:700 13px system-ui;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(110deg,#ff9ec7,#e9c879);color:#381c38;width:100%;margin-top:18px}.secondary{background:#ffffff18;color:#ffe4f0;border:1px solid #ffffff35}.stickers{display:flex;flex-wrap:wrap;gap:8px}.stickers button{font-size:22px;padding:8px 12px;background:#ffffff14;border:1px solid #ffffff30}.hint{font:12px/1.5 system-ui;color:#e8cfe0;margin-top:8px}
+.preview{display:flex;align-items:center;justify-content:center;min-height:620px;position:relative;overflow:hidden}.preview:before,.preview:after{content:"✦";position:absolute;color:#e8c77a88;font-size:30px}.preview:before{top:22px;left:25px}.preview:after{bottom:22px;right:25px}
+.gift{width:min(470px,100%);min-height:530px;background:linear-gradient(150deg,#fff9fc,#ffe8f2);border-radius:24px;color:#633d69;padding:22px;position:relative;text-align:center;box-shadow:0 20px 55px #160c25aa;overflow:hidden}
+.goldline{border:1px solid #d6b66b;border-radius:17px;position:absolute;inset:10px;pointer-events:none}
+.photo-wrap{width:140px;height:140px;border-radius:50%;border:4px solid #e6c77e;padding:4px;margin:14px auto 12px;background:#fff;overflow:hidden;display:grid;place-items:center}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}.placeholder{font-size:48px;color:#d889ae}
+#recipient{font-size:29px;margin:10px 0 4px;color:#8b4c83;font-weight:500}#message{font:15px/1.6 system-ui;white-space:pre-wrap;margin:14px auto;max-width:330px;color:#6b526d}
+.love-title{font-size:13px;letter-spacing:3px;color:#b48645;margin:8px 0}.translations{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:18px 0}.translations span{font:12px system-ui;background:#f9dce9;color:#874d78;padding:7px 10px;border-radius:99px}
+#letter{font:14px system-ui;color:#8d5b82;background:#fff0f6;border:1px solid #edc5d8;border-radius:14px;padding:11px 15px;cursor:pointer;margin-top:6px}
+#letterBody{display:none;font:14px/1.6 system-ui;background:#fff8fc;padding:14px;border-radius:14px;margin:12px 4px;color:#6b526d}
+.float{position:absolute;pointer-events:none;animation:rise 3.8s ease-in forwards;font-size:22px}@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-260px) rotate(25deg) scale(1.5);opacity:0}}
+.pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.16);color:#c64f91}}
+#musicPlayer{width:100%;margin-top:8px}
+footer{text-align:center;color:#e8cfe0;font:12px system-ui;padding:0 15px 28px}
+@media(max-width:760px){main{grid-template-columns:1fr}.preview{min-height:590px}.panel{order:1}.preview{order:2}}
+</style></head>
+<body>
+<header><div class="brand">✦ <span>LoveGift</span> Studio ✦</div><h1>Ein Geschenk von Herzen</h1><div class="sub">Gestalte eine kleine Überraschung mit Foto, Worten und funkelnden Details.</div></header>
+<main>
+<section class="panel">
+<h2>Dein Geschenk gestalten</h2>
+<label for="to">FÜR WEN?</label><input id="to" maxlength="40" placeholder="Name oder Spitzname" value="Für dich">
+<label for="photo">EIGENES FOTO HINZUFÜGEN</label><input id="photo" type="file" accept="image/*">
+<div class="hint">Das Foto bleibt auf diesem Gerät und wird nicht automatisch hochgeladen.</div>
+<label for="msg">DEINE NACHRICHT</label><textarea id="msg" maxlength="500">Manchmal sagen kleine Worte mehr als tausend große Gesten. Du bist ein besonderer Mensch und ich wünsche dir nur das Beste.</textarea>
+<label for="lang">SPRACHE</label><select id="lang"><option value="multi">Mehrsprachig</option><option value="de">Deutsch</option><option value="en">English</option><option value="ar">العربية</option><option value="tr">Türkçe</option><option value="fr">Français</option><option value="es">Español</option></select>
+<label>STICKER AUSWÄHLEN</label><div class="stickers" id="stickers">
+<button type="button">💗</button><button type="button">💖</button><button type="button">🌹</button><button type="button">🦋</button><button type="button">✨</button><button type="button">🧸</button><button type="button">💌</button><button type="button">🌙</button>
+</div>
+<label for="music">EIGENE MUSIK (OPTIONAL)</label><input id="music" type="file" accept="audio/*">
+<audio id="musicPlayer" controls hidden></audio>
+<div class="hint">Nur Audiodateien verwenden, die du selbst nutzen darfst.</div>
+<button class="primary" id="openBtn">Geschenk aktualisieren ✨</button>
+<button class="secondary" id="shareBtn" style="width:100%;margin-top:9px">Teilen / Link kopieren</button>
+<div class="hint" id="shareHint">Zum Teilen kannst du die HTML-Datei speichern und verschicken. Ein öffentlicher Weblink benötigt Webhosting.</div>
+</section>
+<section class="preview" id="preview">
+<div class="gift" id="gift">
+<div class="goldline"></div>
+<div class="love-title">EINE KLEINE ÜBERRASCHUNG</div>
+<div class="photo-wrap"><div class="placeholder" id="placeholder">♡</div><img id="portrait" alt="Dein ausgewähltes Foto"></div>
+<div id="recipient">Für dich</div>
+<div id="chosenSticker" style="font-size:28px">💗 ✨</div>
+<div class="love-title">WORDS FROM THE HEART</div>
+<div id="message">Manchmal sagen kleine Worte mehr als tausend große Gesten. Du bist ein besonderer Mensch und ich wünsche dir nur das Beste.</div>
+<div class="translations" id="translations"></div>
+<button id="letter" type="button">💌 Brief öffnen</button>
+<div id="letterBody">Danke, dass es dich gibt. Diese kleine Überraschung soll dir ein Lächeln schenken. ✨</div>
+</div>
+</section>
+</main>
+<footer>LoveGift Studio · Persönlich gestalten · Mit Liebe verschicken</footer>
+<script>
+const $=id=>document.getElementById(id);
+let sticker='💗 ✨', photoURL='', musicURL='';
+const phrases={
+de:['Ich hab dich lieb','Du bist etwas Besonderes'],en:['I love you','You are special'],ar:['أحبك','أنت شخص مميز'],tr:['Seni seviyorum','Sen özelsin'],fr:['Je t’aime','Tu es spécial(e)'],es:['Te quiero','Eres especial']
+};
+function render(){
+ $('recipient').textContent=$('to').value.trim()||'Für dich';
+ $('message').textContent=$('msg').value;
+ $('chosenSticker').textContent=sticker;
+ const mode=$('lang').value;
+ const keys=mode==='multi'?['de','en','ar','tr','fr','es']:[mode];
+ $('translations').innerHTML='';
+ keys.forEach(k=>phrases[k].forEach(t=>{const s=document.createElement('span');s.textContent=t;$('translations').appendChild(s)}));
+}
+document.querySelectorAll('#stickers button').forEach(b=>b.addEventListener('click',()=>{sticker+= ' '+b.textContent;$('chosenSticker').textContent=sticker;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),350)}));
+['to','msg','lang'].forEach(id=>$(id).addEventListener('input',render));
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(photoURL)URL.revokeObjectURL(photoURL);photoURL=URL.createObjectURL(f);$('portrait').src=photoURL;$('portrait').style.display='block';$('placeholder').style.display='none'});
+$('music').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(musicURL)URL.revokeObjectURL(musicURL);musicURL=URL.createObjectURL(f);$('musicPlayer').src=musicURL;$('musicPlayer').hidden=false});
+$('letter').addEventListener('click',()=>{const el=$('letterBody');el.style.display=el.style.display==='block'?'none':'block';$('letter').textContent=el.style.display==='block'?'💌 Brief schließen':'💌 Brief öffnen';});
+function hearts(){for(let i=0;i<9;i++){const h=document.createElement('span');h.className='float';h.textContent=['💗','✨','💖','🌸'][i%4];h.style.left=(12+Math.random()*76)+'%';h.style.bottom=(10+Math.random()*10)+'px';$('gift').appendChild(h);setTimeout(()=>h.remove(),3900)}}
+$('openBtn').addEventListener('click',()=>{render();hearts();$('recipient').classList.remove('pop');void $('recipient').offsetWidth;$('recipient').classList.add('pop')});
+$('shareBtn').addEventListener('click',async()=>{const msg='Mein LoveGift ist fertig! Öffne die gespeicherte Datei „index.html“, um es anzusehen.';try{await navigator.clipboard.writeText(msg);$('shareHint').textContent='Hinweis kopiert. Für einen echten Link muss die Website online veröffentlicht werden.'}catch(e){$('shareHint').textContent='Speichere diese HTML-Datei und verschicke sie. Für einen echten Link ist Webhosting nötig.'}});
+render();
+</script></body></html>
